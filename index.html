@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiago o Hack</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Courier New', monospace;
+      background: #000;
+      color: #00ff99;
+      overflow: hidden;
+    }
+
+    /* MATRIX CANVAS */
+    #matrix {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      z-index: 0;
+    }
+
+    /* LOGIN FAKE */
+    #login {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+    .login-box {
+      border: 1px solid #00ff99;
+      padding: 30px;
+      width: 320px;
+      box-shadow: 0 0 25px #00ff99;
+      background: #000;
+    }
+    .login-box h2 { margin-top: 0; text-align: center; }
+    .login-box input {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      background: #000;
+      border: 1px solid #00ff99;
+      color: #00ff99;
+    }
+    .login-box button {
+      width: 100%;
+      padding: 10px;
+      background: #00ff99;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .login-msg { font-size: 0.85em; text-align: center; margin-top: 10px; }
+
+    /* SITE */
+    .site {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    header {
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 1px solid #00ff99;
+    }
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+      text-shadow: 0 0 15px #00ff99;
+    }
+    header p { color: #66ffcc; }
+
+    .container {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .card {
+      background: rgba(0,255,153,0.05);
+      border: 1px solid #00ff99;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 0 20px rgba(0,255,153,0.3);
+    }
+    .terminal {
+      background: #020202;
+      padding: 20px;
+      border: 1px solid #00ff99;
+    }
+    .whatsapp { text-align: center; margin: 40px 0; }
+    .whatsapp a {
+      padding: 15px 30px;
+      background: #00ff99;
+      color: #000;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 0 20px #00ff99;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid #00ff99;
+      color: #66ffcc;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<!-- LOGIN REMOVIDO -->
+
+<!-- MÚSICA -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_3b1c1c2a9a.mp3" type="audio/mpeg">
+</audio>
+
+<div class="site" id="site">
+  <header>
+    <h1>Thiago o Hack</h1>
+    <p>~ acesso concedido ~</p>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>Sobre</h2>
+      <p>Interface hacker avançada. Sistema visual inspirado em segurança digital.</p>
+    </div>
+
+    <div class="card">
+      <h2>Terminal</h2>
+      <div class="terminal">
+        <p>root@thiago:~$ conectando...</p>
+        <p>root@thiago:~$ bypass firewall</p>
+        <p>root@thiago:~$ acesso total ✔</p>
+      </div>
+    </div>
+
+    <div class="whatsapp">
+      <p>Contato direto:</p>
+      <a href="https://wa.me/551231990594" target="_blank">📱 (12) 3199-0594</a>
+    </div>
+  </div>
+
+  <footer>© 2026 - Thiago o Hack</footer>
+</div>
+
+<script>
+    // MATRIX EFFECT
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const letters = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&@';
+  const fontSize = 16;
+  const columns = canvas.width / fontSize;
+  const drops = Array.from({ length: columns }).fill(1);
+
+  function drawMatrix() {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#00ff99';
+    ctx.font = fontSize + 'px monospace';
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = letters[Math.floor(Math.random() * letters.length)];
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+  }
+
+  setInterval(drawMatrix, 33);
+</script>
+
+</body>
+</html>
